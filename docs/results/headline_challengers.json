@@ -1,0 +1,484 @@
+{
+  "bootstrap_samples": 1000,
+  "datasets": {
+    "curated": {
+      "abstentions": 10,
+      "cohorts": {
+        "all_neutral_abstention": {
+          "n_events": 25,
+          "n_pairs": 275,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                -0.0216,
+                0.001
+              ],
+              "delta_brier": -0.010456,
+              "skill": 0.042072
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.0795,
+                -0.0013
+              ],
+              "delta_brier": -0.039393,
+              "skill": 0.141977
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2675,
+                -0.1285
+              ],
+              "delta_brier": -0.197137,
+              "skill": 0.452978
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0202,
+                0.0076
+              ],
+              "delta_brier": -0.005588,
+              "skill": 0.022934
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.02,
+                -0.0046
+              ],
+              "delta_brier": -0.011935,
+              "skill": 0.047738
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.248521,
+            "domino": 0.238065,
+            "headline_logit": 0.277458,
+            "headline_nb": 0.435202,
+            "matured_base_rate": 0.243653,
+            "neutral": 0.25
+          }
+        },
+        "common_covered": {
+          "n_events": 25,
+          "n_pairs": 265,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                -0.0223,
+                0.0005
+              ],
+              "delta_brier": -0.010913,
+              "skill": 0.043912
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.0788,
+                -0.0012
+              ],
+              "delta_brier": -0.039174,
+              "skill": 0.14153
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2693,
+                -0.1281
+              ],
+              "delta_brier": -0.196451,
+              "skill": 0.452584
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0224,
+                0.0045
+              ],
+              "delta_brier": -0.00823,
+              "skill": 0.033478
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.0209,
+                -0.0047
+              ],
+              "delta_brier": -0.012385,
+              "skill": 0.04954
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.248528,
+            "domino": 0.237615,
+            "headline_logit": 0.276789,
+            "headline_nb": 0.434066,
+            "matured_base_rate": 0.245845,
+            "neutral": 0.25
+          }
+        }
+      },
+      "eligible_pairs": 275,
+      "logit_calibration": {
+        "a": 0.15,
+        "b": -0.0723,
+        "mature_fit_pairs": 281
+      }
+    },
+    "extended": {
+      "abstentions": 19,
+      "cohorts": {
+        "all_neutral_abstention": {
+          "n_events": 46,
+          "n_pairs": 509,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                -0.0051,
+                0.0027
+              ],
+              "delta_brier": -0.001183,
+              "skill": 0.004738
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.068,
+                -0.0144
+              ],
+              "delta_brier": -0.041087,
+              "skill": 0.141921
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2425,
+                -0.1355
+              ],
+              "delta_brier": -0.188917,
+              "skill": 0.431974
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0136,
+                0.0039
+              ],
+              "delta_brier": -0.004915,
+              "skill": 0.019401
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.0057,
+                0.0025
+              ],
+              "delta_brier": -0.001583,
+              "skill": 0.00633
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.2496,
+            "domino": 0.248417,
+            "headline_logit": 0.289504,
+            "headline_nb": 0.437335,
+            "matured_base_rate": 0.253332,
+            "neutral": 0.25
+          }
+        },
+        "common_covered": {
+          "n_events": 46,
+          "n_pairs": 490,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                -0.0058,
+                0.0024
+              ],
+              "delta_brier": -0.001752,
+              "skill": 0.007006
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.071,
+                -0.0158
+              ],
+              "delta_brier": -0.043332,
+              "skill": 0.148556
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2517,
+                -0.1419
+              ],
+              "delta_brier": -0.19601,
+              "skill": 0.4411
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0164,
+                0.002
+              ],
+              "delta_brier": -0.007208,
+              "skill": 0.028203
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.0059,
+                0.0026
+              ],
+              "delta_brier": -0.001644,
+              "skill": 0.006576
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.250108,
+            "domino": 0.248356,
+            "headline_logit": 0.291688,
+            "headline_nb": 0.444366,
+            "matured_base_rate": 0.255564,
+            "neutral": 0.25
+          }
+        }
+      },
+      "eligible_pairs": 509,
+      "logit_calibration": {
+        "a": 0.1051,
+        "b": 0.1186,
+        "mature_fit_pairs": 457
+      }
+    },
+    "fomc": {
+      "abstentions": 22,
+      "cohorts": {
+        "all_neutral_abstention": {
+          "n_events": 29,
+          "n_pairs": 319,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                0.001,
+                0.0091
+              ],
+              "delta_brier": 0.005277,
+              "skill": -0.021173
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.1578,
+                -0.0451
+              ],
+              "delta_brier": -0.097477,
+              "skill": 0.27695
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2779,
+                -0.1287
+              ],
+              "delta_brier": -0.198996,
+              "skill": 0.438814
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0097,
+                0.0162
+              ],
+              "delta_brier": 0.004111,
+              "skill": -0.016417
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                0.0006,
+                0.0081
+              ],
+              "delta_brier": 0.00449,
+              "skill": -0.017959
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.249213,
+            "domino": 0.25449,
+            "headline_logit": 0.351967,
+            "headline_nb": 0.453486,
+            "matured_base_rate": 0.250379,
+            "neutral": 0.25
+          }
+        },
+        "common_covered": {
+          "n_events": 27,
+          "n_pairs": 297,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                0.0015,
+                0.0107
+              ],
+              "delta_brier": 0.006024,
+              "skill": -0.024213
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.1479,
+                -0.0374
+              ],
+              "delta_brier": -0.087663,
+              "skill": 0.255962
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.2642,
+                -0.1154
+              ],
+              "delta_brier": -0.188587,
+              "skill": 0.425311
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0098,
+                0.0166
+              ],
+              "delta_brier": 0.004937,
+              "skill": -0.019758
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                0.0009,
+                0.009
+              ],
+              "delta_brier": 0.004822,
+              "skill": -0.019289
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.248798,
+            "domino": 0.254822,
+            "headline_logit": 0.342486,
+            "headline_nb": 0.443409,
+            "matured_base_rate": 0.249885,
+            "neutral": 0.25
+          }
+        }
+      },
+      "eligible_pairs": 319,
+      "logit_calibration": {
+        "a": 0.0178,
+        "b": 0.0472,
+        "mature_fit_pairs": 273
+      }
+    },
+    "fomc_surprise": {
+      "abstentions": 2,
+      "cohorts": {
+        "all_neutral_abstention": {
+          "n_events": 23,
+          "n_pairs": 256,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                -0.0,
+                0.007
+              ],
+              "delta_brier": 0.003373,
+              "skill": -0.013543
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.1947,
+                -0.0739
+              ],
+              "delta_brier": -0.135703,
+              "skill": 0.349604
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.3468,
+                -0.1866
+              ],
+              "delta_brier": -0.264308,
+              "skill": 0.511464
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0153,
+                0.0102
+              ],
+              "delta_brier": -0.002726,
+              "skill": 0.010684
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.0007,
+                0.0058
+              ],
+              "delta_brier": 0.00246,
+              "skill": -0.009838
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.249086,
+            "domino": 0.25246,
+            "headline_logit": 0.388162,
+            "headline_nb": 0.516768,
+            "matured_base_rate": 0.255186,
+            "neutral": 0.25
+          }
+        },
+        "common_covered": {
+          "n_events": 23,
+          "n_pairs": 254,
+          "paired_vs_domino": {
+            "calibrated_logit": {
+              "ci95_event_bootstrap": [
+                0.0,
+                0.0071
+              ],
+              "delta_brier": 0.003423,
+              "skill": -0.013743
+            },
+            "headline_logit": {
+              "ci95_event_bootstrap": [
+                -0.1955,
+                -0.0748
+              ],
+              "delta_brier": -0.137452,
+              "skill": 0.352503
+            },
+            "headline_nb": {
+              "ci95_event_bootstrap": [
+                -0.3502,
+                -0.1899
+              ],
+              "delta_brier": -0.268358,
+              "skill": 0.515244
+            },
+            "matured_base_rate": {
+              "ci95_event_bootstrap": [
+                -0.0163,
+                0.0094
+              ],
+              "delta_brier": -0.003368,
+              "skill": 0.013162
+            },
+            "neutral": {
+              "ci95_event_bootstrap": [
+                -0.0007,
+                0.0058
+              ],
+              "delta_brier": 0.002479,
+              "skill": -0.009915
+            }
+          },
+          "scores": {
+            "calibrated_logit": 0.249056,
+            "domino": 0.252479,
+            "headline_logit": 0.38993,
+            "headline_nb": 0.520837,
+            "matured_base_rate": 0.255846,
+            "neutral": 0.25
+          }
+        }
+      },
+      "eligible_pairs": 256,
+      "logit_calibration": {
+        "a": -0.0273,
+        "b": -0.0163,
+        "mature_fit_pairs": 214
+      }
+    }
+  },
+  "protocol": "release-text-challengers-v1",
+  "seed": 7,
+  "sklearn": "1.9.1"
+}

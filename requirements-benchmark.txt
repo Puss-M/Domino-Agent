@@ -1,0 +1,4 @@
+-r requirements.txt
+# Reference version used for docs/results/headline_challengers.json
+scikit-learn==1.9.1; python_version >= "3.11"
+scikit-learn>=1.4,<1.8; python_version < "3.11"

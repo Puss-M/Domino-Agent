@@ -19,6 +19,15 @@ Most "AI finance agent" repos stop at prompt orchestration: ask an LLM for a cau
 
 The offline path is LLM-free. Every number and every graph edge is produced by typed code; a language model may narrate later, but it cannot invent a mechanism, a sign, or a citation.
 
+### Does it beat simpler models?
+
+On 275 non-flat curated event/asset pairs, the existing stack scored **0.2381
+Brier** vs **0.2485** for a calibrated text logistic model (lower is better);
+the paired interval includes zero. On action-only FOMC the stack **lost**:
+0.2545 vs 0.2492. Both scores include abstentions at 0.5. See the
+[paired benchmark, decision traces and limitations](docs/challengers.md).
+These are retrospective comparisons, not a live forecast record.
+
 ### Try the time-travel test
 
 Could a June 15 decision use a June 10 CPI outcome that needs the June 17 close?
