@@ -72,7 +72,7 @@ The E6 ablation shows the symbolic layer does **not** improve directional accura
 3. **Duration-sensitive equities.** QQQ and XLU are over-predicted down around hikes.
 4. **China policy.** Two events; stimulus transmission is regime-dependent.
 5. **Geopolitics.** The 1-day equity sign is noisy even when the safe-haven direction is right.
-6. **Five-day horizon.** The announcement-session edge decays; 5-day accuracy is 54.5%, AUC 0.528.
+6. **Five-day horizon.** The announcement-session edge decays; 5-day accuracy is 54.2%, AUC 0.527.
 7. **Middle-bin calibration.** Noisy with 33 predictions per bin and correlated assets within events.
 8. **Symbolic ambiguity.** TLT/IEF/GLD/XLU are genuinely ambiguous under a hawkish shock (yield vs safe-haven paths). The system reports `?`; it does not resolve it without a regime condition or data.
 9. **Proofs are relative.** A Z3 proof core means the cited mechanisms entail the direction; it does not mean the mechanisms are true or that the effect is causal.

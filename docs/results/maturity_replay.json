@@ -1,0 +1,36 @@
+{
+  "asset": "TLT",
+  "rows": [
+    {
+      "release": "cpi-2022-06-10",
+      "decision_day": "2022-06-10",
+      "visible_nonflat_labels": 0,
+      "smoothed_base_rate": 0.5,
+      "label_known_after_close": "2022-06-17",
+      "eventual_label": "down"
+    },
+    {
+      "release": "fomc-2022-06-15",
+      "decision_day": "2022-06-15",
+      "visible_nonflat_labels": 0,
+      "smoothed_base_rate": 0.5,
+      "label_known_after_close": "2022-06-23",
+      "eventual_label": "up"
+    },
+    {
+      "release": "cpi-2022-11-10",
+      "decision_day": "2022-11-10",
+      "visible_nonflat_labels": 2,
+      "smoothed_base_rate": 0.5,
+      "label_known_after_close": "2022-11-17",
+      "eventual_label": "up"
+    }
+  ],
+  "fit_audit": {
+    "first_test_day": "2022-06-15",
+    "fit_event_ids": [],
+    "purged_event_ids": [
+      "cpi-2022-06-10"
+    ]
+  }
+}

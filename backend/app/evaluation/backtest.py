@@ -28,6 +28,7 @@ from ..schemas import (
     CalibrationBin,
     EventTypeMetrics,
     ExtractionMetrics,
+    FitAudit,
     ModelComparison,
     ModelMetrics,
     Provenance,
@@ -148,6 +149,9 @@ class BacktestEngine:
                 window_end = max(outcome.window_end for outcome in prior_outcomes.values())
                 if window_end < current_day:
                     matured.append(prior)
+                    for asset, observed in prior_outcomes.items():
+                        if observed.direction in {"up", "down"}:
+                            base_counts[asset].append(int(observed.direction == "up"))
                 else:
                     still_pending.append(prior)
             pending = still_pending
@@ -283,6 +287,7 @@ class BacktestEngine:
                     "proof_status": proof_status,
                     "proof_claim": proof_claim,
                     "base_rate": round(p_base, 4),
+                    "base_rate_n": len(base_counts[asset]),
                     "analog_n": analog_predictions[asset].n if asset in analog_predictions else 0,
                     "analog_mean_car_bps": (
                         analog_predictions[asset].mean_car_bps if asset in analog_predictions else None
@@ -290,8 +295,6 @@ class BacktestEngine:
                 }
                 event_realized[asset] = outcome.to_dict()
 
-                if y is not None:
-                    base_counts[asset].append(y)
             pending.append(event)
 
             event_results.append(
@@ -310,8 +313,28 @@ class BacktestEngine:
 
         # ---------------------------------------------------------- calibration
         train_events, test_events = split_by_date(events, config.train_fraction)
-        train_ids = {event.id for event in train_events}
         test_ids = {event.id for event in test_events}
+        first_test_day = min(
+            (r.date for r in event_results if r.event_id in test_ids), default=None
+        )
+        # A chronologically earlier headline can still have a label computed
+        # with prices from the holdout. Purge the whole event conservatively.
+        train_ids = set()
+        purged_ids = []
+        for event in train_events:
+            labels = outcomes.get(event.id)
+            if not labels:
+                continue
+            last_close = max(o.window_end for o in labels.values())
+            if first_test_day is not None and last_close >= first_test_day:
+                purged_ids.append(event.id)
+            else:
+                train_ids.add(event.id)
+        fit_audit = FitAudit(
+            first_test_day=first_test_day,
+            fit_event_ids=sorted(train_ids),
+            purged_event_ids=purged_ids,
+        )
         hybrid_rows = rows_by_model["hybrid"]
         train_rows = [row for row in hybrid_rows if row["event_id"] in train_ids]
         test_rows = [row for row in hybrid_rows if row["event_id"] in test_ids]
@@ -464,7 +487,7 @@ class BacktestEngine:
         extraction = self._extraction_metrics(extraction_pairs)
         notes = [
             "Only the stack weights and Platt calibration are fitted, on the first half of the events; all other components are fixed or walk-forward.",
-            "Analog priors use only prior events whose outcome window has matured before the current event.",
+            "Analog and base-rate priors use only events whose last outcome close strictly precedes the decision day. Fit excludes training windows that touch or cross the first scored holdout day.",
             f"Dataset: {config.dataset}.",
             "The sample is small and event windows overlap; the bootstrap resamples events, not asset rows.",
             "Mechanism priors were authored by the project, not preregistered, and were not fitted to these outcomes.",
@@ -495,6 +518,7 @@ class BacktestEngine:
         )
         return BacktestResponse(
             config=config,
+            fit_audit=fit_audit,
             n_events=len(event_results),
             n_outcome_observations=sum(
                 1

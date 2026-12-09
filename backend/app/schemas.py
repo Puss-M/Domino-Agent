@@ -403,7 +403,15 @@ class BacktestEventResult(BaseModel):
     extraction_correct: dict[str, bool] = Field(default_factory=dict)
 
 
+class FitAudit(BaseModel):
+    """Scored events eligible for fitting; skipped or unlabelled events are not listed."""
+    first_test_day: date | None = None
+    fit_event_ids: list[str] = Field(default_factory=list)
+    purged_event_ids: list[str] = Field(default_factory=list)
+
+
 class BacktestResponse(BaseModel):
+    fit_audit: FitAudit = Field(default_factory=FitAudit)
     config: BacktestConfig
     n_events: int
     n_outcome_observations: int

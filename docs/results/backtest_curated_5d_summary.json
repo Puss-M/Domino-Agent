@@ -1,4 +1,36 @@
 {
+  "fit_audit": {
+    "first_test_day": "2023-03-15",
+    "fit_event_ids": [
+      "cpi-2022-06-10",
+      "cpi-2022-07-13",
+      "cpi-2022-10-13",
+      "cpi-2022-11-10",
+      "ecb-2022-07-21",
+      "fed-2020-03-03",
+      "fed-2020-03-15",
+      "fiscal-2021-03-11",
+      "fomc-2022-03-16",
+      "fomc-2022-05-04",
+      "fomc-2022-06-15",
+      "fomc-2022-07-27",
+      "fomc-2022-09-21",
+      "fomc-2022-11-02",
+      "fomc-2022-12-14",
+      "fomc-2023-02-01",
+      "geo-2020-01-03",
+      "geo-2022-02-24",
+      "labor-2022-10-07",
+      "opec-2022-10-05",
+      "trade-2018-03-22",
+      "trade-2018-07-06",
+      "trade-2019-08-01",
+      "trade-2019-08-23"
+    ],
+    "purged_event_ids": [
+      "bank-2023-03-12"
+    ]
+  },
   "config": {
     "assets": null,
     "dataset": "curated",
@@ -18,18 +50,18 @@
       "model": "always_up_test",
       "n": 287,
       "coverage": 1.0,
-      "accuracy": 0.4697,
-      "brier": 0.2598,
-      "log_loss": 0.7133,
-      "auc": 0.4553,
-      "ece": 0.0901,
+      "accuracy": 0.4644,
+      "brier": 0.2605,
+      "log_loss": 0.7147,
+      "auc": 0.4484,
+      "ece": 0.0946,
       "accuracy_ci": [
-        0.3945,
-        0.5465
+        0.3893,
+        0.5412
       ],
       "brier_ci": [
-        0.2493,
-        0.2709
+        0.2496,
+        0.2715
       ]
     },
     {
@@ -177,17 +209,17 @@
       "model": "mechanism_calibrated_test",
       "n": 266,
       "coverage": 0.9268,
-      "accuracy": 0.5,
-      "brier": 0.2513,
-      "log_loss": 0.6958,
-      "auc": 0.5601,
-      "ece": 0.0779,
+      "accuracy": 0.5038,
+      "brier": 0.2519,
+      "log_loss": 0.6969,
+      "auc": 0.5602,
+      "ece": 0.0798,
       "accuracy_ci": [
-        0.4242,
-        0.5641
+        0.4259,
+        0.5693
       ],
       "brier_ci": [
-        0.2452,
+        0.2462,
         0.258
       ]
     },
@@ -213,36 +245,36 @@
       "model": "hybrid_calibrated_test",
       "n": 277,
       "coverage": 0.9652,
-      "accuracy": 0.5451,
-      "brier": 0.2507,
-      "log_loss": 0.6946,
-      "auc": 0.538,
-      "ece": 0.0675,
+      "accuracy": 0.5415,
+      "brier": 0.2509,
+      "log_loss": 0.695,
+      "auc": 0.5377,
+      "ece": 0.0689,
       "accuracy_ci": [
-        0.4818,
-        0.6061
+        0.477,
+        0.6029
       ],
       "brier_ci": [
-        0.2451,
-        0.2573
+        0.2457,
+        0.2568
       ]
     },
     {
       "model": "stacked_calibrated_test",
       "n": 277,
       "coverage": 0.9652,
-      "accuracy": 0.5451,
-      "brier": 0.252,
-      "log_loss": 0.6972,
-      "auc": 0.5276,
-      "ece": 0.0646,
+      "accuracy": 0.5415,
+      "brier": 0.2519,
+      "log_loss": 0.697,
+      "auc": 0.5274,
+      "ece": 0.0654,
       "accuracy_ci": [
-        0.4801,
-        0.6052
+        0.4787,
+        0.6029
       ],
       "brier_ci": [
-        0.2456,
-        0.2594
+        0.2461,
+        0.2587
       ]
     }
   ],
@@ -251,84 +283,84 @@
       "asset": "SPY",
       "n": 23,
       "accuracy": 0.7391,
-      "brier": 0.2344,
+      "brier": 0.2362,
       "mean_car_bps": 10.95
     },
     {
       "asset": "QQQ",
       "n": 24,
       "accuracy": 0.4167,
-      "brier": 0.2682,
+      "brier": 0.2665,
       "mean_car_bps": 21.45
     },
     {
       "asset": "TLT",
       "n": 25,
       "accuracy": 0.68,
-      "brier": 0.2333,
+      "brier": 0.2341,
       "mean_car_bps": 4.34
     },
     {
       "asset": "IEF",
       "n": 24,
       "accuracy": 0.625,
-      "brier": 0.2394,
+      "brier": 0.24,
       "mean_car_bps": 20.9
     },
     {
       "asset": "UUP",
       "n": 22,
       "accuracy": 0.5909,
-      "brier": 0.247,
+      "brier": 0.2469,
       "mean_car_bps": -39.76
     },
     {
       "asset": "GLD",
       "n": 22,
       "accuracy": 0.5455,
-      "brier": 0.2518,
+      "brier": 0.2515,
       "mean_car_bps": 56.97
     },
     {
       "asset": "XLE",
       "n": 23,
       "accuracy": 0.6087,
-      "brier": 0.2495,
+      "brier": 0.2496,
       "mean_car_bps": -50.81
     },
     {
       "asset": "XLU",
       "n": 23,
       "accuracy": 0.5652,
-      "brier": 0.2475,
+      "brier": 0.248,
       "mean_car_bps": 26.66
     },
     {
       "asset": "EEM",
       "n": 22,
       "accuracy": 0.4545,
-      "brier": 0.2654,
+      "brier": 0.2646,
       "mean_car_bps": 48.16
     },
     {
       "asset": "HYG",
       "n": 22,
-      "accuracy": 0.5,
-      "brier": 0.2587,
+      "accuracy": 0.4545,
+      "brier": 0.2581,
       "mean_car_bps": 5.85
     },
     {
       "asset": "^VIX",
       "n": 23,
       "accuracy": 0.4348,
-      "brier": 0.2567,
+      "brier": 0.2565,
       "mean_car_bps": 431.42
     },
     {
       "asset": "FXI",
       "n": 24,
       "accuracy": 0.375,
-      "brier": 0.2733,
+      "brier": 0.2719,
       "mean_car_bps": 144.96
     }
   ],
@@ -338,113 +370,113 @@
       "n_events": 2,
       "n_predictions": 20,
       "accuracy": 0.6,
-      "brier": 0.246
+      "brier": 0.2467
     },
     {
       "event_type": "energy_supply",
       "n_events": 2,
       "n_predictions": 22,
       "accuracy": 0.4091,
-      "brier": 0.2538
+      "brier": 0.2539
     },
     {
       "event_type": "financial_stability",
       "n_events": 1,
       "n_predictions": 11,
       "accuracy": 0.3636,
-      "brier": 0.2891
+      "brier": 0.2863
     },
     {
       "event_type": "geopolitics",
       "n_events": 2,
       "n_predictions": 22,
       "accuracy": 0.4545,
-      "brier": 0.2669
+      "brier": 0.2655
     },
     {
       "event_type": "inflation",
       "n_events": 5,
       "n_predictions": 58,
       "accuracy": 0.6034,
-      "brier": 0.243
+      "brier": 0.2436
     },
     {
       "event_type": "labor_market",
       "n_events": 1,
       "n_predictions": 7,
       "accuracy": 0.7143,
-      "brier": 0.2444
+      "brier": 0.2453
     },
     {
       "event_type": "monetary_policy",
       "n_events": 10,
       "n_predictions": 114,
-      "accuracy": 0.5351,
-      "brier": 0.2538
+      "accuracy": 0.5263,
+      "brier": 0.2535
     },
     {
       "event_type": "trade_policy",
       "n_events": 2,
       "n_predictions": 23,
       "accuracy": 0.6522,
-      "brier": 0.2397
+      "brier": 0.2402
     }
   ],
   "calibration": [
     {
-      "bin_lower": 0.4133,
-      "bin_upper": 0.4338,
+      "bin_lower": 0.4211,
+      "bin_upper": 0.439,
       "n": 34,
-      "mean_predicted": 0.4241,
+      "mean_predicted": 0.4305,
       "observed_frequency": 0.6176
     },
     {
-      "bin_lower": 0.436,
-      "bin_upper": 0.4462,
+      "bin_lower": 0.4408,
+      "bin_upper": 0.4497,
       "n": 34,
-      "mean_predicted": 0.4409,
+      "mean_predicted": 0.445,
       "observed_frequency": 0.4706
     },
     {
-      "bin_lower": 0.4463,
-      "bin_upper": 0.4587,
+      "bin_lower": 0.4497,
+      "bin_upper": 0.4604,
       "n": 34,
-      "mean_predicted": 0.4526,
+      "mean_predicted": 0.4552,
       "observed_frequency": 0.3529
     },
     {
-      "bin_lower": 0.459,
-      "bin_upper": 0.4755,
+      "bin_lower": 0.4607,
+      "bin_upper": 0.475,
       "n": 34,
-      "mean_predicted": 0.4665,
+      "mean_predicted": 0.4672,
       "observed_frequency": 0.4706
     },
     {
-      "bin_lower": 0.4774,
-      "bin_upper": 0.5011,
+      "bin_lower": 0.4766,
+      "bin_upper": 0.497,
       "n": 34,
-      "mean_predicted": 0.4904,
+      "mean_predicted": 0.4878,
       "observed_frequency": 0.6176
     },
     {
-      "bin_lower": 0.5012,
-      "bin_upper": 0.5166,
+      "bin_lower": 0.4971,
+      "bin_upper": 0.5104,
       "n": 34,
-      "mean_predicted": 0.5095,
+      "mean_predicted": 0.5044,
       "observed_frequency": 0.7353
     },
     {
-      "bin_lower": 0.5174,
-      "bin_upper": 0.5264,
+      "bin_lower": 0.5111,
+      "bin_upper": 0.5189,
       "n": 34,
-      "mean_predicted": 0.5218,
+      "mean_predicted": 0.5149,
       "observed_frequency": 0.5882
     },
     {
-      "bin_lower": 0.5266,
-      "bin_upper": 0.5529,
+      "bin_lower": 0.5191,
+      "bin_upper": 0.5418,
       "n": 39,
-      "mean_predicted": 0.536,
+      "mean_predicted": 0.5272,
       "observed_frequency": 0.5385
     }
   ],
@@ -452,34 +484,34 @@
     {
       "model": "stacked_calibrated_test",
       "baseline": "always_up_test",
-      "delta_brier": -0.0093,
+      "delta_brier": -0.0099,
       "ci": [
-        -0.0235,
-        0.0045
+        -0.0244,
+        0.0034
       ],
-      "p_value": 0.1,
+      "p_value": 0.082,
       "n_pairs": 277
     },
     {
       "model": "stacked_calibrated_test",
       "baseline": "mechanism_test",
-      "delta_brier": -0.0308,
+      "delta_brier": -0.031,
       "ci": [
-        -0.0642,
-        0.0012
+        -0.0649,
+        0.0017
       ],
-      "p_value": 0.028,
+      "p_value": 0.03,
       "n_pairs": 266
     },
     {
       "model": "mechanism_test",
       "baseline": "always_up_test",
-      "delta_brier": 0.0212,
+      "delta_brier": 0.0206,
       "ci": [
-        -0.0222,
-        0.0673
+        -0.0223,
+        0.0672
       ],
-      "p_value": 0.818,
+      "p_value": 0.816,
       "n_pairs": 266
     },
     {
@@ -558,7 +590,7 @@
       "knowledge: mechanisms.yaml v1",
       "extraction: rules-v1"
     ],
-    "retrieved_at": "2026-11-26T00:10:35.474022Z",
+    "retrieved_at": "2026-12-09T04:09:35.783512Z",
     "as_of": "2025-04-09T13:30:00-04:00",
     "snapshot_version": "local",
     "notes": [
@@ -568,15 +600,15 @@
   },
   "notes": [
     "Only the stack weights and Platt calibration are fitted, on the first half of the events; all other components are fixed or walk-forward.",
-    "Analog priors use only prior events whose outcome window has matured before the current event.",
+    "Analog and base-rate priors use only events whose last outcome close strictly precedes the decision day. Fit excludes training windows that touch or cross the first scored holdout day.",
     "Dataset: curated.",
     "The sample is small and event windows overlap; the bootstrap resamples events, not asset rows.",
     "Mechanism priors were authored by the project, not preregistered, and were not fitted to these outcomes.",
     "E6 ablation: symbolic-only uses a fixed 0.8/0.2 probability for a proved direction and abstains otherwise; symbolic-gated keeps the mechanism prior only when the proof is proved and not contradicted, and abstains on ambiguous/not_entailed assets; symbolic-blend is an equal-weight logit blend of mechanism and symbolic signals, falling back to whichever is available.",
     "The gated model's probabilities are identical to the mechanism model on its covered pairs by construction; its paired Brier delta is zero and its difference is coverage, not calibration.",
     "Stack weights fitted on train: mechanism=0.60, analog=0.60, base_rate=0.00.",
-    "Platt parameters (stacked): a=0.26, b=-0.06.",
+    "Platt parameters (stacked): a=0.24, b=-0.07.",
     "No events were skipped for price history."
   ],
-  "generated_at": "2026-11-26T00:10:35+00:00"
+  "generated_at": "2026-12-09T04:09:35+00:00"
 }

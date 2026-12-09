@@ -19,6 +19,23 @@ Most "AI finance agent" repos stop at prompt orchestration: ask an LLM for a cau
 
 The offline path is LLM-free. Every number and every graph edge is produced by typed code; a language model may narrate later, but it cannot invent a mechanism, a sign, or a citation.
 
+### Try the time-travel test
+
+Could a June 15 decision use a June 10 CPI outcome that needs the June 17 close?
+Run this from the repository root after installing `requirements.txt`:
+
+```bash
+python -m scripts.maturity_replay
+```
+
+In this fixed three-release TLT replay, the June 15 prediction sees **zero**
+completed labels; the November prediction sees **two**. The CPI release is also
+excluded from calibration because its label crosses the holdout boundary.
+[View the replay JSON](docs/results/maturity_replay.json) or run
+`python -m pytest tests/test_maturity.py` to check both overlapping and
+same-day closes. This checks information timing, not investment performance;
+the bundled prices are revised data, not historical vintages.
+
 <br />
 
 ![Domino Agent dashboard](docs/assets/dashboard.png)
@@ -275,7 +292,7 @@ Protocol: **50 events, 12 assets, 1-day announcement window, first half for fitt
 - Paired Brier vs base rate: **−0.0082**, 95% CI **−0.0235–0.0055**, one-sided p=**0.128**. The improvement is **not statistically significant** at 5%; the sample is small.
 - Paired Brier vs mechanism-only: **−0.0212**, CI **−0.0467–0.0038**, p=**0.048**. The stack is marginally better than the overconfident mechanism-only model.
 - The mechanism-only model is more accurate but overconfident (Brier 0.259, ECE 0.117); calibration buys a better Brier/ECE at a small accuracy cost.
-- 5-day robustness: **54.5%**, Brier **0.252**, AUC **0.528**. The edge is concentrated in the announcement session.
+- 5-day robustness: **54.2%**, Brier **0.252**, AUC **0.527**. The edge is concentrated in the announcement session.
 - Extraction: **50/50** joint event-type + direction on the curated sample. This is in-sample vocabulary coverage, not an OOD benchmark.
 - **Symbolic verification**: the hawkish-hike example compiles to 19 nodes / 78 edges / acyclic; **8/12 assets proved** and **4 ambiguous** (TLT, IEF, GLD, XLU) because the yield path and the safe-haven path conflict. Proof coverage is 66.7% on the hike example and 81.8% on the CPI/China examples. The numeric model still nets TLT to −119bp; the symbolic layer surfaces the conflict instead of hiding it.
 - **E6 ablation — a negative result**: the symbolic layer does **not** improve directional accuracy. Symbolic-only covers 62.5% (curated) / 56.7% (FOMC) of predictions; gated and blended arms do not beat the numeric model (blend ΔBrier −0.0002, p=0.52 on curated; +0.0025, p=0.89 on FOMC). Its value is ambiguity disclosure, proof cores and auditability.
@@ -320,7 +337,7 @@ Mixing the two families (92 events) produces no dominant model: base rate 54.1% 
 
 ## SOTA framing
 
-This is **not** a SOTA return predictor, and the README does not claim one. It is a SOTA-grade **evaluation and evidence pipeline**: four benchmarks, paired event-clustered bootstrap, calibration, a symbolic ablation, a point-in-time contract, a documented negative result, and a clear statement of the missing input. A 60% number without the FOMC failure would be marketing; the failure is the research contribution.
+This is **not** a SOTA return predictor, and the README does not claim one. It is a research **evaluation and evidence pipeline**: four benchmarks, paired event-clustered bootstrap, calibration, a symbolic ablation, a point-in-time contract, a documented negative result, and a clear statement of the missing input. A 60% number without the FOMC failure would be marketing; the failure is the research contribution.
 
 Reproduce:
 
@@ -343,7 +360,7 @@ Compact summaries are in `docs/results/`.
 - **Not identified causal inference.** The output is a transmission hypothesis with a citation, not an ATE from a randomized intervention. DoWhy/EconML-style identification is out of scope.
 - **Not a trading strategy.** The event study is an evaluation harness; it does not model transaction costs, slippage, capacity, borrow, or execution.
 - **Not a point-in-time price database.** Yahoo adjusted closes are revised. The event labels are editorial. A production version would use CRSP/Compustat or a vendor with vintages.
-- **Not a SOTA return predictor.** The curated improvement is not statistically significant; the systematic FOMC stress test shows the mechanism prior is significantly worse than a base rate on action-only policy events. The project’s SOTA claim is about evaluation and evidence, not alpha.
+- **Not a SOTA return predictor.** The curated improvement is not statistically significant; the systematic FOMC stress test shows the mechanism prior is significantly worse than a base rate on action-only policy events. Its contribution is the inspectable evaluation, not an alpha claim.
 - **Not a large-sample result.** 50 curated events and 58 systematic FOMC events, overlapping windows, 12 correlated assets. The bootstrap is clustered by event, but the samples are still small.
 - **Mechanism priors were authored by the project, not preregistered.** They are theory- and literature-informed, not fitted to the test outcomes. That is weaker than a preregistered specification and should be read that way.
 - **No high-frequency surprise provider is bundled.** Fed-funds/SOFR futures and consensus data are the missing input for the FOMC benchmark; the adapter is a documented next step, not a solved problem.

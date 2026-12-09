@@ -122,7 +122,7 @@ Our contribution is the intersection: a signed macro transmission graph, LLM-per
 
 - Curated: 60.4% accuracy, Brier 0.238, AUC 0.634, coverage 96.4%, 95% CI 0.537–0.668; vs base ΔBrier −0.0082 (CI −0.0235–0.0055, p=0.128, not significant); vs mechanism ΔBrier −0.0212 (p=0.048).
 - FOMC: mechanism 41.1%, Brier 0.384; base 56.6%, Brier 0.250; ΔBrier +0.134 (CI 0.076–0.180).
-- 5-day curated: 54.5%, Brier 0.252, AUC 0.528.
+- 5-day curated: 54.2%, Brier 0.252, AUC 0.527.
 - Surprise-aware FOMC (BRW 2021, 45 events): 45.3% vs base 52.7%; tightening 52.2%, easing 43.3%.
 - Symbolic: 19 nodes/78 edges/acyclic for a hawkish shock; 8 proved, 4 ambiguous; proof core for QQQ = {MON_TIGHTEN}.
 - Policy injection (E5): 60/60 injected corruptions detected across fake numbers, advice, fake mechanism IDs, fake citations, out-of-universe assets and right-number/wrong-unit claims; 0/10 clean memos raised an error policy.

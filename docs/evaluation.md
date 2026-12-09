@@ -112,10 +112,10 @@ No model dominates. The mechanism has an accuracy advantage but is overconfident
 
 | Model | n | Coverage | Accuracy | Brier | AUC |
 |---|---:|---:|---:|---:|---:|
-| Always-up | 287 | 100% | 0.470 | 0.260 | 0.455 |
+| Always-up | 287 | 100% | 0.464 | 0.261 | 0.448 |
 | Mechanism only | 266 | 92.7% | 0.568 | 0.283 | 0.560 |
 | Analog only | 203 | 70.7% | 0.444 | 0.287 | 0.416 |
-| Stacked + Platt | 277 | 96.5% | 0.545 | 0.252 | 0.528 |
+| Stacked + Platt | 277 | 96.5% | 0.542 | 0.252 | 0.527 |
 
 The five-day horizon is materially weaker than the one-day announcement window. Macro information is largely priced in the first session; subsequent drift is dominated by other news. The project does not claim a five-day trading signal.
 
@@ -295,7 +295,7 @@ The top of the distribution is monotonic and close to the diagonal; the middle i
 3. **QQQ (42.9%) and XLU (42.9%) on curated.** The engine over-predicts duration-sensitive downside around hikes; QQQ's mean 1-day CAR is **+48bp** in this sample.
 4. **FXI (50.0%).** Two China policy events; stimulus transmission is regime-dependent.
 5. **Geopolitics (40.9%).** Two events; the 1-day equity sign is noisy even when the safe-haven direction is right.
-6. **Five-day horizon.** The edge decays; accuracy 54.5%, AUC 0.528.
+6. **Five-day horizon.** The edge decays; accuracy 54.2%, AUC 0.527.
 7. **Calibration middle bins.** Under-confident in some bins, over-confident in others; the sample is too small for a richer calibrator.
 
 ## Reproduction

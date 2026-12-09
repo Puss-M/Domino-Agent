@@ -1,5 +1,7 @@
 # Resume bullets and interview notes
 
+**可现场复现的工程贡献：** 修复重叠事件窗口引起的标签前视；在离线三事件重放中，6 月 15 日决策可用的历史标签从错误计入 1 条变为 0 条，同时从训练集中剔除尚未收盘的 CPI 样本。回归测试覆盖标签窗口结束日等于和晚于决策日两种边界。命令：`python -m scripts.maturity_replay`。
+
 ## 中文版（建议 4 条，按“问题 → 做法 → 结果”写）
 
 **Domino Agent — 事件驱动宏观传导与证据审计引擎**（个人项目，Python / FastAPI / 无前端构建）
@@ -44,7 +46,7 @@ Because the output is not generated prose. The event type, direction, magnitude,
 
 ### 4. “Why one day and not five?”
 
-Macro information is largely priced in the first session. The 1-day curated result is 60.4% accuracy / Brier 0.238 / AUC 0.634, with a 95% CI of 0.537–0.668. The 5-day robustness is 54.5% / 0.252 / 0.528. The project reports both; it does not claim a 5-day trading signal. The expected-CAR display is a 5-day order-of-magnitude prior, not the evaluation window.
+Macro information is largely priced in the first session. The 1-day curated result is 60.4% accuracy / Brier 0.238 / AUC 0.634, with a 95% CI of 0.537–0.668. The 5-day robustness is 54.2% / 0.252 / 0.527. The project reports both; it does not claim a 5-day trading signal. The expected-CAR display is a 5-day order-of-magnitude prior, not the evaluation window.
 
 ### 5. “Why a market model instead of raw returns?”
 
