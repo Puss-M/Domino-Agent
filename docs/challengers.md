@@ -66,6 +66,26 @@ Full cohort, Brier (lower is better); intervals are for Domino minus calibrated 
 
 Calibrating the challenger changes the story. On curated events, Domino scores 4.2% lower Brier than calibrated logistic, but the paired interval includes zero. On action-only FOMC it scores 2.1% worse, with the descriptive interval entirely above zero. The calibrated text baseline has a lower point estimate on both FOMC datasets, whereas Domino has the lower point estimate on curated and extended. These four scores do not establish general superiority.
 
+## Availability gate
+
+The default mode is **retrospective** and reports its source blockers alongside
+the scores. To inspect the machine-readable field/source mapping without
+running any model or opening prices:
+
+```bash
+python -m scripts.challenger_benchmark --policy-only
+python -m scripts.challenger_benchmark --availability strict --out report.json
+```
+
+The second command currently exits **2**, prints the rejection as JSON on
+stderr, and leaves any existing output or trace untouched. All four bundled
+datasets lack verified price vintages. For FOMC-surprise the gate separately
+identifies `brw` as a known **ex-post release-text feature**, not just a caveat
+about adjusted labels. No events are dropped and no text is silently redacted
+to manufacture a passing score. Policy v1 cannot certify a live input even
+if someone changes a provider flag to "yes". Admitting a future dataset
+requires a separate verified vintage contract for both input roles.
+
 ## Reproduce and inspect
 
 From the repository root, use Python 3.12 for the reference environment:

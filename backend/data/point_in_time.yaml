@@ -91,3 +91,17 @@ sources:
     point_in_time: "no"
     used_in_benchmark: false
     caveat: "Regime context only; not an event-study input."
+
+# Fields consumed by the release-text challenger, not a general data catalog.
+# Provenance is dataset-level: a known retrospective component blocks the
+# whole benchmark; no row filtering or inferred/vintage-by-timestamp fallback.
+challenger_policy:
+  version: 1
+  fields:
+    release_text: [headline, summary]
+    market_labels: [adj_close]
+  inputs:
+    curated: {release_text: [curated_events], market_labels: [yahoo]}
+    fomc: {release_text: [fomc], market_labels: [yahoo]}
+    fomc_surprise: {release_text: [fomc, brw], market_labels: [yahoo]}
+    extended: {release_text: [curated_events, fomc], market_labels: [yahoo]}

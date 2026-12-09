@@ -1,4 +1,115 @@
 {
+  "availability": {
+    "datasets": {
+      "curated": {
+        "blockers": [
+          {
+            "available_at": "The editorial published_at timestamp",
+            "reason": "no_verified_vintage",
+            "role": "release_text",
+            "source": "curated_events",
+            "status": "editorial"
+          },
+          {
+            "available_at": "After the US session close (16:00 ET) on the trading day",
+            "reason": "no_verified_vintage",
+            "role": "market_labels",
+            "source": "yahoo",
+            "status": "no"
+          }
+        ],
+        "dataset": "curated",
+        "policy_version": 1,
+        "retrospective_only": true,
+        "scope": "bundled_snapshot_only",
+        "strict_allowed": false
+      },
+      "extended": {
+        "blockers": [
+          {
+            "available_at": "The editorial published_at timestamp",
+            "reason": "no_verified_vintage",
+            "role": "release_text",
+            "source": "curated_events",
+            "status": "editorial"
+          },
+          {
+            "available_at": "14:00 ET on the statement date",
+            "reason": "no_verified_vintage",
+            "role": "release_text",
+            "source": "fomc",
+            "status": "partial"
+          },
+          {
+            "available_at": "After the US session close (16:00 ET) on the trading day",
+            "reason": "no_verified_vintage",
+            "role": "market_labels",
+            "source": "yahoo",
+            "status": "no"
+          }
+        ],
+        "dataset": "extended",
+        "policy_version": 1,
+        "retrospective_only": true,
+        "scope": "bundled_snapshot_only",
+        "strict_allowed": false
+      },
+      "fomc": {
+        "blockers": [
+          {
+            "available_at": "14:00 ET on the statement date",
+            "reason": "no_verified_vintage",
+            "role": "release_text",
+            "source": "fomc",
+            "status": "partial"
+          },
+          {
+            "available_at": "After the US session close (16:00 ET) on the trading day",
+            "reason": "no_verified_vintage",
+            "role": "market_labels",
+            "source": "yahoo",
+            "status": "no"
+          }
+        ],
+        "dataset": "fomc",
+        "policy_version": 1,
+        "retrospective_only": true,
+        "scope": "bundled_snapshot_only",
+        "strict_allowed": false
+      },
+      "fomc_surprise": {
+        "blockers": [
+          {
+            "available_at": "14:00 ET on the statement date",
+            "reason": "no_verified_vintage",
+            "role": "release_text",
+            "source": "fomc",
+            "status": "partial"
+          },
+          {
+            "available_at": "Published ex post in the 2021 paper and replication package",
+            "reason": "known_ex_post",
+            "role": "release_text",
+            "source": "brw",
+            "status": "ex_post"
+          },
+          {
+            "available_at": "After the US session close (16:00 ET) on the trading day",
+            "reason": "no_verified_vintage",
+            "role": "market_labels",
+            "source": "yahoo",
+            "status": "no"
+          }
+        ],
+        "dataset": "fomc_surprise",
+        "policy_version": 1,
+        "retrospective_only": true,
+        "scope": "bundled_snapshot_only",
+        "strict_allowed": false
+      }
+    },
+    "mode": "retrospective"
+  },
   "bootstrap_samples": 1000,
   "datasets": {
     "curated": {

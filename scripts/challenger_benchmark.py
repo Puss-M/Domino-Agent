@@ -1,11 +1,13 @@
 """Run fixed challengers vs existing Domino on all four previously seen splits."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import sklearn
 
 from backend.app.evaluation.backtest import BacktestEngine
+from backend.app.evaluation.challenger_policy import inspect_inputs
 from backend.app.evaluation.challengers import calibrate_logit, compare, walk_forward
 from backend.app.evaluation.dataset import DATASETS, load_events, split_by_date
 from backend.app.schemas import BacktestConfig
@@ -37,8 +39,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--rows", type=Path, help="optional auditable JSONL of all test queries")
+    parser.add_argument("--availability", choices=("retrospective", "strict"), default="retrospective",
+                        help="strict refuses datasets without verified as-of evidence")
+    parser.add_argument("--policy-only", action="store_true", help="inspect inputs without scoring")
     args = parser.parse_args()
+    decisions = {dataset: inspect_inputs(dataset) for dataset in DATASETS}
+    if args.availability == "strict" and any(not d["strict_allowed"] for d in decisions.values()):
+        print(json.dumps({"error": "point_in_time_unverified", "datasets": decisions},
+                         indent=2, sort_keys=True), file=sys.stderr)
+        return 2
+    if args.policy_only:
+        print(json.dumps(decisions, indent=2, sort_keys=True))
+        return 0
     report = {"protocol": "release-text-challengers-v1", "sklearn": sklearn.__version__,
+              "availability": {"mode": args.availability, "datasets": decisions},
               "bootstrap_samples": 1000, "seed": 7, "datasets": {}}
     detail = []
     for dataset in DATASETS:
@@ -55,4 +69,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
